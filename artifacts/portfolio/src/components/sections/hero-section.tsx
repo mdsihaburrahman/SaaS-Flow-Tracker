@@ -6,7 +6,7 @@ import { EditableImage } from "@/components/edit/editable-image";
 import { EditableTextarea } from "@/components/edit/editable-textarea";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Github, FileText, ArrowDown } from "lucide-react";
+import { Github, Linkedin, FileText, ArrowDown } from "lucide-react";
 import { SiFacebook } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { useEditMode } from "@/hooks/use-edit-mode";
@@ -145,6 +145,17 @@ export function HeroSection() {
                   className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
                   <Github className="w-5 h-5" />
+                </a>
+              )}
+              {profile?.linkedinUrl && (
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-linkedin"
+                  className="p-3 rounded-full bg-muted hover:bg-[#0A66C2] hover:text-white transition-colors"
+                >
+                  <Linkedin className="w-5 h-5" />
                 </a>
               )}
               {profile?.websiteUrl && (
