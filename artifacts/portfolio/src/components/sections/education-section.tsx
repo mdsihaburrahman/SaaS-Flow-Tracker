@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Trash2, GraduationCap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Education } from "@workspace/api-client-react/src/generated/api.schemas";
+import { Education } from "@workspace/api-client-react";
 
 export function EducationSection() {
   const { data: educationList, isLoading } = useListEducation();

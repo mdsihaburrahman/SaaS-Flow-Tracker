@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Send, MapPin, Mail, Phone } from "lucide-react";
+import { Send, MapPin, Mail } from "lucide-react";
 import { useGetProfile } from "@workspace/api-client-react";
 
 export function ContactSection() {
@@ -37,7 +37,7 @@ export function ContactSection() {
         },
         onError: () => {
           toast({ title: "Error", description: "Failed to send message. Please try again later.", variant: "destructive" });
-        }
+        },
       }
     );
   };
@@ -45,7 +45,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-24 bg-muted/30">
       <div className="container mx-auto px-4">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -63,7 +63,7 @@ export function ContactSection() {
             <div className="md:col-span-2 space-y-8">
               <div className="bg-card p-8 rounded-2xl border shadow-sm space-y-8">
                 <h3 className="text-2xl font-semibold mb-6">Contact Info</h3>
-                
+
                 {profile?.email && (
                   <div className="flex items-start gap-4">
                     <div className="p-3 bg-primary/10 rounded-full text-primary">
@@ -71,13 +71,13 @@ export function ContactSection() {
                     </div>
                     <div>
                       <p className="font-medium">Email</p>
-                      <a href={`mailto:${profile.email}`} className="text-muted-foreground hover:text-primary transition-colors">
+                      <a href={`mailto:${profile.email}`} className="text-muted-foreground hover:text-primary transition-colors break-all">
                         {profile.email}
                       </a>
                     </div>
                   </div>
                 )}
-                
+
                 {profile?.location && (
                   <div className="flex items-start gap-4">
                     <div className="p-3 bg-primary/10 rounded-full text-primary">
@@ -86,20 +86,6 @@ export function ContactSection() {
                     <div>
                       <p className="font-medium">Location</p>
                       <p className="text-muted-foreground">{profile.location}</p>
-                    </div>
-                  </div>
-                )}
-
-                {profile?.phone && (
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-primary/10 rounded-full text-primary">
-                      <Phone className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <p className="font-medium">Phone</p>
-                      <a href={`tel:${profile.phone}`} className="text-muted-foreground hover:text-primary transition-colors">
-                        {profile.phone}
-                      </a>
                     </div>
                   </div>
                 )}
@@ -117,7 +103,7 @@ export function ContactSection() {
                         <FormItem>
                           <FormLabel>Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} className="bg-background" />
+                            <Input placeholder="John Doe" {...field} className="bg-background" data-testid="input-contact-name" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -130,7 +116,7 @@ export function ContactSection() {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input placeholder="john@example.com" type="email" {...field} className="bg-background" />
+                            <Input placeholder="john@example.com" type="email" {...field} className="bg-background" data-testid="input-contact-email" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -144,7 +130,7 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel>Subject</FormLabel>
                         <FormControl>
-                          <Input placeholder="Project Inquiry" {...field} className="bg-background" />
+                          <Input placeholder="Project Inquiry" {...field} className="bg-background" data-testid="input-contact-subject" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -157,26 +143,26 @@ export function ContactSection() {
                       <FormItem>
                         <FormLabel>Message</FormLabel>
                         <FormControl>
-                          <Textarea 
-                            placeholder="Tell me about your project..." 
-                            className="min-h-[150px] resize-y bg-background" 
-                            {...field} 
+                          <Textarea
+                            placeholder="Tell me about your project..."
+                            className="min-h-[150px] resize-y bg-background"
+                            {...field}
+                            data-testid="input-contact-message"
                           />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                  <Button 
-                    type="submit" 
-                    size="lg" 
+                  <Button
+                    type="submit"
+                    size="lg"
                     className="w-full sm:w-auto"
                     disabled={sendMessage.isPending}
+                    data-testid="button-send-message"
                   >
                     {sendMessage.isPending ? "Sending..." : (
-                      <>
-                        Send Message <Send className="ml-2 w-4 h-4" />
-                      </>
+                      <>Send Message <Send className="ml-2 w-4 h-4" /></>
                     )}
                   </Button>
                 </form>

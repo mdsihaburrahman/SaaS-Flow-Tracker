@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Trash2, ExternalLink, Github } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Project } from "@workspace/api-client-react/src/generated/api.schemas";
+import { Project } from "@workspace/api-client-react";
 import { Input } from "@/components/ui/input";
 
 export function ProjectsSection() {

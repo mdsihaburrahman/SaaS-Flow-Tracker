@@ -1,30 +1,46 @@
-import React, { useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { useGetProfile, useUpdateProfile, getGetProfileQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { EditableText } from "@/components/edit/editable-text";
 import { EditableImage } from "@/components/edit/editable-image";
 import { EditableTextarea } from "@/components/edit/editable-textarea";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Github, Linkedin, Globe, FileText, ArrowDown } from "lucide-react";
+import { Github, FileText, ArrowDown } from "lucide-react";
+import { SiFacebook } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
+import { useEditMode } from "@/hooks/use-edit-mode";
+
+function TwoColorName({ name }: { name: string }) {
+  const parts = name.trim().split(" ");
+  const first = parts[0] ?? "";
+  const rest = parts.slice(1).join(" ");
+  return (
+    <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight px-6 md:px-10">
+      <span className="text-primary">{first}</span>
+      {rest && (
+        <>
+          {" "}
+          <span className="text-foreground">{rest}</span>
+        </>
+      )}
+    </h1>
+  );
+}
 
 export function HeroSection() {
   const { data: profile, isLoading } = useGetProfile();
   const updateProfile = useUpdateProfile();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { isEditMode } = useEditMode();
 
   const handleUpdate = (field: string, value: string) => {
     if (!profile) return;
-    
-    // Optimistic update
     queryClient.setQueryData(getGetProfileQueryKey(), (old: any) => ({
       ...old,
       [field]: value,
     }));
-
     updateProfile.mutate(
       { data: { [field]: value } },
       {
@@ -34,7 +50,7 @@ export function HeroSection() {
         onError: () => {
           toast({ title: "Error", description: "Failed to update profile.", variant: "destructive" });
           queryClient.invalidateQueries({ queryKey: getGetProfileQueryKey() });
-        }
+        },
       }
     );
   };
@@ -62,33 +78,41 @@ export function HeroSection() {
 
   return (
     <section id="hero" className="min-h-screen flex items-center pt-16 relative overflow-hidden">
-      {/* Abstract background elements */}
       <div className="absolute top-1/4 -left-64 w-96 h-96 bg-primary/20 rounded-full blur-3xl opacity-50 pointer-events-none mix-blend-multiply" />
       <div className="absolute bottom-1/4 -right-64 w-96 h-96 bg-accent/20 rounded-full blur-3xl opacity-50 pointer-events-none mix-blend-multiply" />
 
       <div className="container mx-auto px-4 z-10">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-8"
           >
             <div className="space-y-4">
-              <EditableText
-                as="h1"
-                className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground leading-tight"
-                value={profile?.name || ""}
-                onSave={(val) => handleUpdate("name", val)}
-                placeholder="Your Name"
-              />
-              <EditableText
-                as="h2"
-                className="text-2xl md:text-3xl font-medium text-muted-foreground"
-                value={profile?.title || ""}
-                onSave={(val) => handleUpdate("title", val)}
-                placeholder="Professional Title / Tagline"
-              />
+              {isEditMode ? (
+                <input
+                  className="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight bg-transparent border-b-2 border-primary outline-none w-full px-6 md:px-10 text-foreground"
+                  defaultValue={profile?.name ?? ""}
+                  onBlur={(e) => handleUpdate("name", e.target.value)}
+                  data-testid="input-name"
+                />
+              ) : (
+                <TwoColorName name={profile?.name ?? "SIHABUR RAHMAN"} />
+              )}
+
+              {isEditMode ? (
+                <input
+                  className="text-2xl md:text-3xl font-medium bg-transparent border-b border-muted-foreground outline-none w-full text-muted-foreground"
+                  defaultValue={profile?.title ?? ""}
+                  onBlur={(e) => handleUpdate("title", e.target.value)}
+                  data-testid="input-title"
+                />
+              ) : (
+                <h2 className="text-2xl md:text-3xl font-medium text-muted-foreground">
+                  {profile?.title}
+                </h2>
+              )}
             </div>
 
             <EditableTextarea
@@ -113,24 +137,53 @@ export function HeroSection() {
 
             <div className="flex gap-4 pt-8">
               {profile?.githubUrl && (
-                <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors">
+                <a
+                  href={profile.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-github"
+                  className="p-3 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors"
+                >
                   <Github className="w-5 h-5" />
                 </a>
               )}
-              {profile?.linkedinUrl && (
-                <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors">
-                  <Linkedin className="w-5 h-5" />
+              {profile?.websiteUrl && (
+                <a
+                  href={profile.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-facebook"
+                  className="p-3 rounded-full bg-muted hover:bg-[#1877F2] hover:text-white transition-colors"
+                >
+                  <SiFacebook className="w-5 h-5" />
                 </a>
               )}
-              {profile?.websiteUrl && (
-                <a href={profile.websiteUrl} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-colors">
-                  <Globe className="w-5 h-5" />
-                </a>
+              {isEditMode && (
+                <div className="flex flex-col gap-2 text-xs text-muted-foreground">
+                  <label className="flex items-center gap-2">
+                    GitHub URL:
+                    <input
+                      className="bg-muted rounded px-2 py-1 text-foreground text-sm border border-border outline-none"
+                      defaultValue={profile?.githubUrl ?? ""}
+                      onBlur={(e) => handleUpdate("githubUrl", e.target.value)}
+                      data-testid="input-github-url"
+                    />
+                  </label>
+                  <label className="flex items-center gap-2">
+                    Facebook URL:
+                    <input
+                      className="bg-muted rounded px-2 py-1 text-foreground text-sm border border-border outline-none"
+                      defaultValue={profile?.websiteUrl ?? ""}
+                      onBlur={(e) => handleUpdate("websiteUrl", e.target.value)}
+                      data-testid="input-facebook-url"
+                    />
+                  </label>
+                </div>
               )}
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
@@ -147,8 +200,8 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
