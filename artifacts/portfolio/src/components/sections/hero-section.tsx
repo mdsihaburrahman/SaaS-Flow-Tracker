@@ -10,6 +10,7 @@ import { Github, Linkedin, FileText, ArrowDown } from "lucide-react";
 import { SiFacebook } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { useEditMode } from "@/hooks/use-edit-mode";
+import { useSection } from "@/context/section-context";
 
 function TwoColorName({ name }: { name: string }) {
   const parts = name.trim().split(" ");
@@ -34,6 +35,7 @@ export function HeroSection() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const { isEditMode } = useEditMode();
+  const { setActive } = useSection();
 
   const handleUpdate = (field: string, value: string) => {
     if (!profile) return;
@@ -55,9 +57,7 @@ export function HeroSection() {
     );
   };
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollToContact = () => setActive("contact");
 
   if (isLoading) {
     return (
