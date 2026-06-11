@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "9i9EMbjBkG0scJsrLqlKl"
+uri = "file://artifacts/portfolio/public/profile-placeholder.png"
+type = "image"
+title = "Abstract stylized profile avatar"
+
+[[generated]]
+id = "aP4QuRMSRQyG_QKfcZ3uP"
+uri = "file://artifacts/portfolio/public/project-1.png"
+type = "image"
+title = "Modern web dashboard project"
+
+[[generated]]
+id = "Tfx34yqVt98cDR_oigJnD"
+uri = "file://artifacts/portfolio/public/project-2.png"
+type = "image"
+title = "Mobile app design presentation"
+
+[[generated]]
+id = "5ZHvpV7OprcKd5EW4OaPY"
+uri = "file://artifacts/portfolio/public/project-3.png"
+type = "image"
+title = "E-commerce branding design"
